@@ -1,26 +1,24 @@
-# Gould Coffee & Eatery (`@gould.jkt`) — Digital Profile & Interactive Menu
+# gould coffee & eatery (`@gould.jkt`) — Editorial Webstore & Interactive Menu
 
-Melbourne-inspired specialty coffee & sunlit all-day dining across **Setiabudi** and **Bendungan Hilir**, Jakarta.
+Warm Terracotta Editorial company profile, multi-branch Jakarta hub, and interactive digital menu for **Gould Coffee & Eatery** (**Setiabudi** & **Bendungan Hilir**).
 
-## Highlights
+## Brand & UI Design System
 
-- **Warm Melbourne-Meets-Jakarta Editorial Aesthetic:** Tactile sand (`#F3EDE2`) & soft linen (`#FAF7F2`) surfaces, natural oak (`#C9A88A`) borders, deep espresso (`#231F1E`) typography (`Fraunces` + `Plus Jakarta Sans`), coral flamingo (`#E87B87`) signature accents, and Melbourne sage (`#5B725A`) botanical status tags.
-- **Multi-Branch Switcher (Replaces Linktree):** Instant toggle between **Gould Setiabudi (Flagship / Guntur)** and **Gould Benhil (One Benhil)** updating opening hours, facilities, Google Maps links, and direct branch WhatsApp numbers.
-- **Interactive All-Day Digital Menu:** Smooth category filters (`All Favorites`, `Coffee & Bombs`, `All-Day Brunch`, `Melbourne Mains`, `Pastries & Sweets`) with 1-tap WhatsApp pre-ordering and GoFood / GrabFood delivery links.
-- **WFC, Private Meeting Room (8–20 Pax) & Brunch Booking Composer:** Generates pre-filled WhatsApp reservation messages routed directly to the selected branch.
-- **Smart Table NFC Review & Service Feedback Demo:** Interactive `"Rate Your Visit"` slide-up drawer demonstrating 5-star Google Maps review routing vs. direct private floor-manager service recovery.
-- **Mobile-First Precision (`390px–430px`):** Persistent mobile bottom action dock (`Reserve Table (WA)` & `Directions (Maps)`) optimized for Instagram `@gould.jkt` bio traffic and in-store QR/NFC scans.
+- **Warm Terracotta Editorial Palette:** Inspired by Gould's glazed terracotta bar tiles, deep burgundy ceramic latte cups, unbleached cream takeaway cups (`#F6F1E9`), speckled oatmeal terrazzo tables (`#EFE7DC`), elevated ivory menu sheets (`#FAF7F2`), signature terracotta rust (`#B5542B`), foil gold (`#C69C6D`), and deep roasted espresso (`#3D1E16`).
+- **Official Gould `"g"` Monogram & Typography:** High-DPI extracted `"g"` emblem + lowercase `Cormorant Garamond` (`700`, `-0.04em`) `gould` wordmark, paired with `Cormorant Garamond` display headings (mixing `600` Roman & *italic* emphasis) and `Plus Jakarta Sans` (`tabular-nums` pricing).
+- **Architectural Geometry:** Crisp `4px–8px` corners (`1px solid var(--border-subtle)`), printed Melbourne brunch menu hairline dividers, `4:5` portrait & `1:1` square warm-aligned photography, and subtle `0.06`-opacity cropped `gould` takeaway-cup watermarks.
+- **5-Section Vertical Flow:**
+  1. **Editorial Hero** + Live Dual-Branch Quick Info Strip
+  2. **Interactive Digital Menu** (`Signature Bombs & Coffee`, `All-Day Brunch & Mains`, `Pastries & Sweets`, instant search, WhatsApp pre-order, and GoFood/GrabFood modal)
+  3. **Dual-Branch Hub** (2-column side-by-side Setiabudi Flagship & Bendungan Hilir comparison + Setiabudi 8–20 Pax Private Meeting Room reservation composer)
+  4. **Smart Guest Experience & Eightdel NFC Plaque Showcase** (`4–5★` public Google Maps review routing vs. `1–3★` private duty-manager recovery)
+  5. **Deep Roasted Espresso Editorial Footer** (`#3D1E16` with gold `gould` wordmark and Eightdel credit)
 
-## Local Development
+## Development & Verification
 
 ```bash
 npm install
-npm run dev
-```
-
-## Production Build
-
-```bash
 npm run lint
 npm run build
+node scripts/verify-gould.mjs
 ```

@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Bike,
   ExternalLink,
   MessageCircle,
-  Sparkles,
-  UtensilsCrossed,
+  Search,
+  X,
 } from "lucide-react";
 import {
   BRANCHES,
@@ -17,6 +17,7 @@ import {
   MENU_CATEGORIES,
   MENU_ITEMS,
   MenuCategory,
+  MenuItem,
 } from "@/data/gouldData";
 
 interface DigitalMenuProps {
@@ -29,62 +30,167 @@ export function DigitalMenu({
   onSelectBranch,
 }: DigitalMenuProps) {
   const [selectedCategory, setSelectedCategory] =
-    useState<MenuCategory>("All Favorites");
-  const [openDeliveryItemId, setOpenDeliveryItemId] = useState<string | null>(
-    null
-  );
+    useState<MenuCategory>("All Signatures");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [deliveryModalDish, setDeliveryModalDish] = useState<
+    MenuItem | "general" | null
+  >(null);
 
   const branch = BRANCHES[activeBranch];
 
-  const filteredItems =
-    selectedCategory === "All Favorites"
-      ? MENU_ITEMS
-      : MENU_ITEMS.filter((item) =>
-          item.categories.includes(selectedCategory)
-        );
+  useEffect(() => {
+    if (!deliveryModalDish) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDeliveryModalDish(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [deliveryModalDish]);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredItems = MENU_ITEMS.filter((item) => {
+    const matchesCategory =
+      selectedCategory === "All Signatures" ||
+      item.categories.includes(selectedCategory);
+    if (!matchesCategory) return false;
+    if (!normalizedQuery) return true;
+    return (
+      item.name.toLowerCase().includes(normalizedQuery) ||
+      item.description.toLowerCase().includes(normalizedQuery) ||
+      item.notes.some((n) => n.toLowerCase().includes(normalizedQuery)) ||
+      (item.tag?.label.toLowerCase().includes(normalizedQuery) ?? false)
+    );
+  });
 
   return (
     <section
       id="menu"
-      className="border-t border-[#C9A88A]/30 bg-[#FAF7F2]/60 py-14 sm:py-20"
+      className="border-b border-border-subtle bg-bg-primary py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Menu Header */}
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        {/* Section Header */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E87B87]/45 bg-[#E87B87]/12 px-3 py-1 text-xs font-semibold text-[#231F1E]">
-              <UtensilsCrossed className="h-3.5 w-3.5 text-[#E87B87]" />
-              Interactive Digital Menu • All-Day Dining
+            <span className="inline-block rounded-[4px] border border-border-strong bg-bg-card px-2.5 py-1 text-[11px] font-semibold tracking-[0.11em] text-burgundy uppercase">
+              Interactive Digital Menu • All-Day Kitchen &amp; Bar
             </span>
-            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[#231F1E] sm:text-4xl">
-              Melbourne Signatures &amp; Espresso Bombs
+            <h2 className="gould-heading mt-3 text-3xl text-ink-primary sm:text-4xl lg:text-[2.85rem]">
+              Signature{" "}
+              <em className="font-serif font-normal italic text-terracotta">
+                Coffee Bombs
+              </em>{" "}
+              &amp; Melbourne Plates
             </h2>
-            <p className="mt-2 text-base text-[#5A4E46]">
-              Skip cumbersome Drive PDFs—filter our kitchen &amp; espresso bar
-              favorites, pre-order straight to your table via WhatsApp, or order
-              delivery from{" "}
-              <strong className="font-semibold text-[#231F1E]">
-                {branch.name}
-              </strong>
-              .
+            <p className="mt-2.5 text-base text-ink-secondary">
+              &ldquo;Sweet, bitter, cold, and dangerously good.&rdquo; Browse
+              our kitchen and espresso bar selections without opening a static
+              PDF—pre-order to your table or launch GoFood &amp; GrabFood.
             </p>
           </div>
 
-          {/* Branch Context Switcher for Pre-Order & Delivery */}
-          <div className="flex items-center justify-between gap-2 self-start rounded-xl border border-[#C9A88A]/40 bg-[#FAF7F2] px-3 py-2 lg:self-auto">
-            <span className="text-xs font-medium text-[#5A4E46]">
-              Ordering from:
+          {/* Quick GoFood / GrabFood Modal Trigger */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setDeliveryModalDish("general")}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[6px] border border-border-strong bg-bg-card px-4 py-2.5 text-xs font-semibold text-ink-primary transition-colors hover:border-terracotta hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:text-sm"
+            >
+              <Bike className="h-4 w-4 text-terracotta" />
+              <span>Order via GoFood / GrabFood</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Category Filter Tabs (Wrapped cleanly on mobile) + Subtle Search Input */}
+        <div className="mt-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div
+            role="tablist"
+            aria-label="Filter Gould digital menu"
+            className="flex flex-wrap gap-2"
+          >
+            {MENU_CATEGORIES.map((category) => {
+              const isSelected = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  role="tab"
+                  type="button"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`relative min-h-11 cursor-pointer rounded-[6px] border px-4 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:text-sm ${
+                    isSelected
+                      ? "border-terracotta text-on-dark"
+                      : "border-border-subtle bg-bg-card text-ink-primary hover:border-border-strong"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="gouldMenuCategoryTab"
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 34,
+                      }}
+                      className="absolute inset-0 rounded-[5px] bg-terracotta"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Subtle Search Input */}
+          <div className="relative w-full lg:w-72">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search menu items"
+              placeholder="Search bombs, steak, brunch..."
+              className="min-h-11 w-full rounded-[6px] border border-border-subtle bg-bg-card pr-9 pl-10 text-sm text-ink-primary placeholder:text-ink-muted focus:border-terracotta focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search query"
+                className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] text-ink-secondary hover:bg-bg-secondary"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Printed Melbourne Brunch Menu Sheet with Hairline Dividers & 1:1 Square Photos */}
+        <div className="mt-7 overflow-hidden rounded-[8px] border border-border-subtle bg-bg-card shadow-2xs">
+          {/* Printed Menu Sheet Top Ledger Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle bg-bg-secondary/60 px-4 py-3 text-xs text-ink-secondary sm:px-6">
+            <span className="font-medium">
+              Showing{" "}
+              <strong className="text-ink-primary tabular-nums">
+                {filteredItems.length}
+              </strong>{" "}
+              {filteredItems.length === 1 ? "selection" : "selections"} •{" "}
+              {selectedCategory}
             </span>
-            <div className="flex gap-1">
+            <div className="flex items-center gap-2">
+              <span>Pre-order branch:</span>
               {(["setiabudi", "benhil"] as BranchId[]).map((id) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => onSelectBranch(id)}
-                  className={`min-h-8 cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231F1E] ${
+                  className={`min-h-7 cursor-pointer rounded-[4px] border px-2.5 py-0.5 text-xs font-semibold transition-colors ${
                     activeBranch === id
-                      ? "bg-[#5B725A] text-[#FAF7F2]"
-                      : "text-[#5A4E46] hover:bg-[#F3EDE2] hover:text-[#231F1E]"
+                      ? "border-burgundy bg-burgundy text-on-dark"
+                      : "border-border-subtle bg-bg-card text-ink-secondary hover:text-ink-primary"
                   }`}
                 >
                   {BRANCHES[id].shortName}
@@ -92,204 +198,314 @@ export function DigitalMenu({
               ))}
             </div>
           </div>
-        </div>
 
-        {/* Tactile Category Filter Pills */}
-        <div
-          role="tablist"
-          aria-label="Filter Gould digital menu by category"
-          className="no-scrollbar -mx-4 mt-7 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
-        >
-          {MENU_CATEGORIES.map((category) => {
-            const isSelected = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                role="tab"
-                type="button"
-                aria-selected={isSelected}
-                onClick={() => {
-                  setSelectedCategory(category);
-                  setOpenDeliveryItemId(null);
-                }}
-                className={`relative min-h-11 shrink-0 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231F1E] ${
-                  isSelected
-                    ? "border-[#231F1E] text-[#FAF7F2]"
-                    : "border-[#C9A88A]/45 bg-[#FAF7F2] text-[#231F1E] hover:border-[#E87B87]"
-                }`}
-              >
-                {isSelected && (
-                  <motion.span
-                    layoutId="activeMenuCategoryPill"
-                    transition={{
-                      type: "spring",
-                      stiffness: 400,
-                      damping: 34,
-                    }}
-                    className="absolute inset-0 rounded-full bg-[#231F1E]"
-                  />
-                )}
-                <span className="relative z-10">{category}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Menu Cards Grid */}
-        <motion.div
-          layout
-          className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredItems.map((item) => {
-              const isDeliveryOpen = openDeliveryItemId === item.id;
-              return (
-                <motion.article
-                  layout
-                  key={item.id}
-                  initial={{ opacity: 0, scale: 0.96, y: 10 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: -6 }}
-                  transition={{ duration: 0.24, ease: "easeOut" }}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#C9A88A]/35 bg-[#FAF7F2] shadow-2xs transition-colors duration-200 hover:border-[#E87B87]/70"
+          {filteredItems.length === 0 ? (
+            <div className="px-6 py-12 text-center">
+              <p className="font-serif text-2xl font-semibold text-ink-primary">
+                No dishes matched &ldquo;{searchQuery}&rdquo;
+              </p>
+              <p className="mt-1.5 text-sm text-ink-secondary">
+                Try searching for{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All Signatures");
+                    setSearchQuery("Tiger Bomb");
+                  }}
+                  className="cursor-pointer font-semibold text-terracotta underline"
                 >
-                  <div>
-                    {/* Dish Photography Frame */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#E9DFD0]">
-                      <Image
-                        src={item.image}
-                        alt={item.imageAlt}
-                        fill
-                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
+                  Tiger Bomb
+                </button>
+                ,{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All Signatures");
+                    setSearchQuery("Steak");
+                  }}
+                  className="cursor-pointer font-semibold text-terracotta underline"
+                >
+                  Steak
+                </button>
+                , or{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All Signatures");
+                    setSearchQuery("Doughnuts");
+                  }}
+                  className="cursor-pointer font-semibold text-terracotta underline"
+                >
+                  Doughnuts
+                </button>
+                .
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("All Signatures");
+                  setSearchQuery("");
+                }}
+                className="mt-4 inline-flex min-h-10 cursor-pointer items-center justify-center rounded-[6px] border border-border-strong bg-bg-primary px-4 py-2 text-xs font-semibold text-ink-primary hover:border-terracotta"
+              >
+                Reset Menu Filters
+              </button>
+            </div>
+          ) : (
+            <motion.div
+              layout
+              className="grid divide-y divide-border-subtle lg:grid-cols-2 lg:divide-y-0"
+            >
+              <AnimatePresence mode="popLayout">
+                {filteredItems.map((item, index) => {
+                  const hasRightBorder = index % 2 === 0;
+                  const hasTopBorderOnLg = index >= 2;
 
-                      {/* Signature / Vibe Badge */}
-                      {item.badge && (
-                        <div className="absolute top-3 left-3">
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold shadow-xs ${
-                              item.badge.tone === "flamingo"
-                                ? "bg-[#E87B87] text-[#231F1E]"
-                                : item.badge.tone === "sage"
-                                  ? "bg-[#5B725A] text-[#FAF7F2]"
-                                  : "bg-[#FAF7F2]/95 text-[#231F1E]"
-                            }`}
-                          >
-                            {item.badge.tone === "flamingo" && (
-                              <Sparkles className="h-3 w-3" />
-                            )}
-                            {item.badge.label}
-                          </span>
+                  return (
+                    <motion.article
+                      layout
+                      key={item.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22, ease: "easeOut" }}
+                      className={`group flex gap-4 p-4 transition-colors duration-200 hover:bg-bg-primary/55 sm:gap-5 sm:p-6 ${
+                        hasRightBorder ? "lg:border-r lg:border-border-subtle" : ""
+                      } ${
+                        hasTopBorderOnLg
+                          ? "lg:border-t lg:border-border-subtle"
+                          : ""
+                      }`}
+                    >
+                      {/* 1:1 Square Warm Photography Card */}
+                      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[6px] border border-border-subtle bg-bg-secondary sm:h-28 sm:w-28">
+                        <Image
+                          src={item.image}
+                          alt={item.imageAlt}
+                          fill
+                          sizes="(max-width: 640px) 96px, 112px"
+                          className="warm-photo object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+
+                      {/* Printed Menu Typography & Actions */}
+                      <div className="flex min-w-0 flex-1 flex-col justify-between">
+                        <div>
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="font-serif text-xl leading-tight font-semibold text-ink-primary sm:text-[1.35rem]">
+                                  {item.name}
+                                </h3>
+                                {item.tag && (
+                                  <span
+                                    className={`inline-block rounded-[4px] px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
+                                      item.tag.variant === "terracotta"
+                                        ? "bg-terracotta text-on-dark"
+                                        : item.tag.variant === "burgundy"
+                                          ? "bg-burgundy text-on-dark"
+                                          : "border border-border-strong bg-amber-soft/50 text-burgundy"
+                                    }`}
+                                  >
+                                    {item.tag.label}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Tabular-Nums Price */}
+                            <span className="shrink-0 text-sm font-bold text-terracotta tabular-nums sm:text-base">
+                              {item.price}
+                            </span>
+                          </div>
+
+                          <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+                            {item.description}
+                          </p>
                         </div>
-                      )}
 
-                      {/* Crisp Price Pill */}
-                      <div className="absolute right-3 bottom-3 rounded-full border border-[#C9A88A]/40 bg-[#FAF7F2]/95 px-3 py-1 text-xs font-bold text-[#231F1E] shadow-xs backdrop-blur-xs">
-                        {item.price}
-                      </div>
-                    </div>
+                        {/* Subtle Hairline Footer Row inside Dish Item */}
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-1">
+                          <div className="flex flex-wrap gap-1.5">
+                            {item.notes.map((note) => (
+                              <span
+                                key={note}
+                                className="rounded-[4px] bg-bg-secondary px-2 py-0.5 text-[11px] font-medium text-ink-secondary"
+                              >
+                                {note}
+                              </span>
+                            ))}
+                          </div>
 
-                    {/* Editorial Dish Content */}
-                    <div className="p-5 pb-4">
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.vibeTags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md bg-[#F3EDE2] px-2 py-0.5 text-[11px] font-medium text-[#5A4E46]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <h3 className="mt-2.5 font-serif text-xl font-medium leading-snug text-[#231F1E]">
-                        {item.name}
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-relaxed text-[#5A4E46]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Card Footer Actions */}
-                  <div className="border-t border-[#C9A88A]/25 px-5 py-3.5">
-                    <div className="grid grid-cols-2 gap-2">
-                      <a
-                        href={buildDishPreOrderWhatsAppUrl(
-                          activeBranch,
-                          item.name,
-                          item.price
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-[#231F1E] px-3 py-2 text-xs font-semibold text-[#FAF7F2] transition-colors hover:bg-[#38312E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231F1E]"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5 text-[#E87B87]" />
-                        <span>Pre-Order via WA</span>
-                      </a>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setOpenDeliveryItemId(
-                            isDeliveryOpen ? null : item.id
-                          )
-                        }
-                        aria-expanded={isDeliveryOpen}
-                        className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231F1E] ${
-                          isDeliveryOpen
-                            ? "border-[#5B725A] bg-[#5B725A]/12 text-[#231F1E]"
-                            : "border-[#C9A88A]/55 bg-[#F3EDE2]/65 text-[#231F1E] hover:border-[#231F1E]"
-                        }`}
-                      >
-                        <Bike className="h-3.5 w-3.5 text-[#5B725A]" />
-                        <span>GoFood / Grab</span>
-                      </button>
-                    </div>
-
-                    {/* Expandable GoFood / GrabFood Direct Chooser */}
-                    {isDeliveryOpen && (
-                      <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-[#C9A88A]/35 bg-[#F3EDE2] p-2 text-xs">
-                        <span className="pl-1 font-medium text-[#5A4E46]">
-                          {branch.shortName} delivery:
-                        </span>
-                        <div className="flex gap-1.5">
-                          <a
-                            href={branch.gofoodUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-[#FAF7F2] px-2.5 py-1 font-semibold text-[#231F1E] shadow-2xs hover:text-[#E87B87]"
-                          >
-                            <span>GoFood</span>
-                            <ExternalLink className="h-3 w-3 opacity-65" />
-                          </a>
-                          <a
-                            href={branch.grabfoodUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-[#FAF7F2] px-2.5 py-1 font-semibold text-[#231F1E] shadow-2xs hover:text-[#5B725A]"
-                          >
-                            <span>GrabFood</span>
-                            <ExternalLink className="h-3 w-3 opacity-65" />
-                          </a>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setDeliveryModalDish(item)}
+                              className="min-h-8 cursor-pointer rounded-[4px] border border-border-subtle bg-bg-primary px-2.5 py-1 text-[11px] font-semibold text-ink-primary transition-colors hover:border-terracotta"
+                            >
+                              Delivery
+                            </button>
+                            <a
+                              href={buildDishPreOrderWhatsAppUrl(
+                                activeBranch,
+                                item.name,
+                                item.price
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-8 items-center gap-1 rounded-[4px] bg-bg-dark px-2.5 py-1 text-[11px] font-semibold text-on-dark transition-colors hover:bg-burgundy"
+                            >
+                              <MessageCircle className="h-3 w-3 text-gold" />
+                              <span>Pre-Order WA</span>
+                            </a>
+                          </div>
                         </div>
                       </div>
-                    )}
-                  </div>
-                </motion.article>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                    </motion.article>
+                  );
+                })}
+              </AnimatePresence>
+            </motion.div>
+          )}
+        </div>
 
-        {/* Subtle Dietary & Service Footnote */}
-        <p className="mt-7 text-center text-xs text-[#5A4E46]">
-          Prices in IDR before applicable tax &amp; service. Milk alternatives
-          (oat / soy) and group catering trays available via branch WhatsApp.
+        <p className="mt-4 text-xs text-ink-secondary tabular-nums">
+          All prices in thousands of Indonesian Rupiah (IDR) before applicable
+          tax &amp; service. Oat milk &amp; extra espresso shots available at
+          the bar.
         </p>
       </div>
+
+      {/* GoFood / GrabFood Quick Order Modal / Drawer */}
+      <AnimatePresence>
+        {deliveryModalDish && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delivery-modal-title"
+            className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setDeliveryModalDish(null)}
+              className="fixed inset-0 bg-ink-primary/50 backdrop-blur-xs"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 24 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="relative z-10 w-full max-w-md rounded-t-[8px] border border-border-strong bg-bg-card p-5 shadow-xl sm:rounded-[8px] sm:p-6"
+            >
+              <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-3.5">
+                <div>
+                  <span className="text-[11px] font-semibold tracking-wider text-terracotta uppercase">
+                    Online Delivery &amp; Takeaway
+                  </span>
+                  <h3
+                    id="delivery-modal-title"
+                    className="mt-0.5 font-serif text-2xl font-semibold text-ink-primary"
+                  >
+                    {deliveryModalDish === "general"
+                      ? "Order Gould to Your Door"
+                      : deliveryModalDish.name}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDeliveryModalDish(null)}
+                  aria-label="Close delivery drawer"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-border-subtle bg-bg-primary text-ink-primary"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Select Nearest Branch */}
+              <div className="mt-4">
+                <p className="text-xs font-semibold text-ink-secondary">
+                  1. Select nearest Gould kitchen:
+                </p>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {(["setiabudi", "benhil"] as BranchId[]).map((id) => {
+                    const selected = activeBranch === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => onSelectBranch(id)}
+                        className={`min-h-11 cursor-pointer rounded-[6px] border px-3 py-2 text-left transition-colors ${
+                          selected
+                            ? "border-terracotta bg-terracotta text-on-dark"
+                            : "border-border-subtle bg-bg-primary text-ink-primary"
+                        }`}
+                      >
+                        <span className="block font-serif text-base font-semibold">
+                          {BRANCHES[id].shortName}
+                        </span>
+                        <span
+                          className={`block text-[11px] ${
+                            selected ? "text-on-dark/85" : "text-ink-secondary"
+                          }`}
+                        >
+                          {BRANCHES[id].district}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* GoFood / GrabFood / WA Pickup Links */}
+              <div className="mt-5 space-y-2.5">
+                <p className="text-xs font-semibold text-ink-secondary">
+                  2. Launch platform for {branch.name}:
+                </p>
+
+                <a
+                  href={branch.gofoodUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-12 w-full items-center justify-between rounded-[6px] bg-terracotta px-4 py-3 text-sm font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
+                >
+                  <span>Order on GoFood ({branch.shortName})</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+
+                <a
+                  href={branch.grabfoodUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-12 w-full items-center justify-between rounded-[6px] border border-border-strong bg-bg-primary px-4 py-3 text-sm font-semibold text-ink-primary transition-colors hover:border-terracotta"
+                >
+                  <span>Order on GrabFood ({branch.shortName})</span>
+                  <ExternalLink className="h-4 w-4 text-terracotta" />
+                </a>
+
+                {deliveryModalDish !== "general" && (
+                  <a
+                    href={buildDishPreOrderWhatsAppUrl(
+                      activeBranch,
+                      deliveryModalDish.name,
+                      deliveryModalDish.price
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-[6px] bg-bg-dark px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:bg-burgundy"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-gold" />
+                    <span>
+                      Self-Pickup / Dine-In Pre-Order via WhatsApp
+                    </span>
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -1,31 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --bg-sand: #F3EDE2;
-  --surface-linen: #FAF7F2;
-  --accent-oak: #C9A88A;
-  --ink-espresso: #231F1E;
-  --ink-muted: #5A4E46;
-  --accent-flamingo: #E87B87;
-  --accent-sage: #5B725A;
+  /* Backgrounds & Surfaces (Inspired by Takeaway Cups & Terrazzo Tables) */
+  --bg-primary: #F6F1E9;        /* Warm Cream / Unbleached Paper Cup */
+  --bg-secondary: #EFE7DC;      /* Soft Oatmeal / Light Terrazzo */
+  --bg-card: #FAF7F2;           /* Elevated Warm Ivory Card */
+  --bg-dark-editorial: #3D1E16; /* Deep Roasted Espresso / Burgundy Ceramic */
+
+  /* Brand Signature Colors (Extracted from Bar Tiles & Cup Typography) */
+  --brand-terracotta: #B5542B;  /* Signature Terracotta Rust (Primary Accent / CTA) */
+  --brand-terracotta-hover: #96411E;
+  --brand-burgundy: #5A261E;    /* Ceramic Cup Maroon-Brown */
+  --brand-gold: #C69C6D;        /* Foil Stamping / Golden Hour Highlight */
+  --brand-amber-soft: #E5C8A8;  /* Warm Latte Foam Tint */
+
+  /* Typography Colors */
+  --text-primary: #241914;      /* Dark Roast Espresso Ink */
+  --text-secondary: #5E4B41;    /* Warm Muted Umber */
+  --text-muted: #8C786C;        /* Subtle Stone Grey-Brown */
+  --text-on-dark: #F6F1E9;      /* Cream Text on Terracotta/Espresso Surfaces */
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(90, 38, 30, 0.14);
+  --border-strong: rgba(181, 84, 43, 0.35);
 }
 
 @theme inline {
-  --color-sand: var(--bg-sand);
-  --color-linen: var(--surface-linen);
-  --color-oak: var(--accent-oak);
-  --color-espresso: var(--ink-espresso);
-  --color-muted: var(--ink-muted);
-  --color-flamingo: var(--accent-flamingo);
-  --color-sage: var(--accent-sage);
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-dark: var(--bg-dark-editorial);
+
+  --color-terracotta: var(--brand-terracotta);
+  --color-terracotta-hover: var(--brand-terracotta-hover);
+  --color-burgundy: var(--brand-burgundy);
+  --color-gold: var(--brand-gold);
+  --color-amber-soft: var(--brand-amber-soft);
+
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-on-dark: var(--text-on-dark);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F3EDE2;
-  color: #231F1E;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,30 +62,43 @@ html {
 }
 
 body {
-  background-color: #F3EDE2;
-  color: #231F1E;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
-/* Subtle tactile paper warmth without heavy gradients */
-.editorial-rule {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(201, 168, 138, 0.15) 0%,
-    rgba(201, 168, 138, 0.55) 50%,
-    rgba(201, 168, 138, 0.15) 100%
-  );
+/* Brand wordmark rule: lowercase Cormorant Garamond 700, -0.04em tracking */
+.gould-wordmark {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
 }
 
-/* Hide horizontal scrollbar on mobile filter pill strips while keeping touch scroll */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Display & section headings: -0.02em tracking, 1.1 line-height */
+.gould-heading {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+/* Warm golden-hour tone alignment on editorial photography */
+.warm-photo {
+  filter: sepia(0.06) saturate(1.05) contrast(1.02);
+}
+
+/* Subtle architectural terracotta vertical tile texture accent */
+.terracotta-fluting {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(181, 84, 43, 0.05) 0px,
+    rgba(181, 84, 43, 0.05) 1px,
+    transparent 1px,
+    transparent 18px
+  );
 }

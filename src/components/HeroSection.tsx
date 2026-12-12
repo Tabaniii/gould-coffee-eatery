@@ -2,15 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  Coffee,
-  Leaf,
-  MapPin,
-  Sparkles,
-  Star,
-  Users,
-  Wifi,
-} from "lucide-react";
+import { Clock, MapPin, Star } from "lucide-react";
 import { BRANCHES, BranchId } from "@/data/gouldData";
 
 interface HeroSectionProps {
@@ -22,261 +14,233 @@ export function HeroSection({
   activeBranch,
   onSelectBranch,
 }: HeroSectionProps) {
-  const selected = BRANCHES[activeBranch];
-
   return (
-    <>
-      <section
-        id="top"
-        className="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-20"
+    <section
+      id="top"
+      className="terracotta-fluting relative overflow-hidden border-b border-border-subtle pt-8 pb-10 sm:pt-12 sm:pb-14 lg:pt-16 lg:pb-16"
+    >
+      {/* Signature Takeaway Cup Cropped Lowercase 'gould' Watermark (opacity: 0.06) */}
+      <div
+        aria-hidden="true"
+        className="gould-wordmark pointer-events-none absolute -top-10 -right-14 select-none text-[13rem] leading-none text-terracotta opacity-[0.06] sm:text-[20rem] lg:-right-10 lg:text-[27rem]"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Editorial Copy + Quick Branch Switcher */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="lg:col-span-7"
-            >
-              {/* Google Rating Trust Pill */}
-              <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-[#C9A88A]/45 bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-medium text-[#231F1E] shadow-2xs sm:text-[13px]">
-                <Star
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 fill-[#E87B87] text-[#E87B87]"
-                />
-                <span>
-                  ★ 4.6 on Google Maps • Rp 75k–175k avg • 2 Jakarta Locations
+        gould
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Editorial Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="lg:col-span-7"
+          >
+            {/* Eyebrow Badge */}
+            <div className="inline-flex items-center gap-2 rounded-[4px] border border-border-strong bg-bg-card px-3 py-1.5 text-[11px] font-semibold tracking-[0.11em] text-burgundy uppercase">
+              <span className="h-1.5 w-1.5 rounded-[2px] bg-terracotta" />
+              <span>
+                MELBOURNE-INSPIRED COFFEE &amp; ALL-DAY EATERY • JAKARTA
+              </span>
+            </div>
+
+            {/* Display Headline: Cormorant Garamond 600 + Italic Emphasis */}
+            <h1 className="gould-heading mt-5 text-[2.65rem] text-ink-primary sm:text-[3.6rem] lg:text-[4.25rem]">
+              Crafting{" "}
+              <em className="font-serif font-normal italic text-terracotta">
+                Golden Moments
+              </em>
+              , One Exceptional Cup at a Time.
+            </h1>
+
+            {/* Architectural Hairline Divider with Brand Phrase */}
+            <div className="mt-6 flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-[1px] w-12 bg-terracotta"
+              />
+              <span className="font-serif text-base italic text-ink-secondary">
+                &ldquo;The beauty of details&rdquo; — @gould.jkt
+              </span>
+            </div>
+
+            {/* Subheadline */}
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+              Specialty coffee, house-baked pastries, and comforting Melbourne
+              brunch—crafted for slow mornings, focused WFC sessions, and warm
+              gatherings in Setiabudi &amp; Benhil.
+            </p>
+
+            {/* Dual Architectural CTAs (4px-8px radius) */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#menu"
+                className="inline-flex min-h-12 items-center justify-center rounded-[6px] bg-terracotta px-6 py-3.5 text-sm font-semibold text-on-dark transition-colors duration-200 hover:bg-terracotta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+              >
+                Explore Interactive Menu
+              </a>
+              <a
+                href="#branches"
+                className="inline-flex min-h-12 items-center justify-center rounded-[6px] border border-border-strong bg-bg-card px-6 py-3.5 text-sm font-semibold text-ink-primary transition-colors duration-200 hover:border-terracotta hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+              >
+                Book a Table / Meeting Room
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right Editorial Photography Frame (4:5 Portrait + 1:1 Inset) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
+            className="lg:col-span-5"
+          >
+            <div className="relative mx-auto max-w-md lg:max-w-none">
+              <div className="rounded-[8px] border border-border-subtle bg-bg-card p-3 shadow-xs">
+                {/* 4:5 Portrait Feature Frame */}
+                <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[6px] bg-bg-secondary">
+                  <Image
+                    src="https://images.unsplash.com/photo-1773798261911-a8c27cd9ddb4?auto=format&fit=crop&w=1000&q=80"
+                    alt="Gould signature Tiger Bomb double ristretto with house-made orange cream"
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 92vw, 40vw"
+                    className="warm-photo object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+
+                  {/* Top-Left Brand Stamp */}
+                  <div className="absolute top-3 left-3 flex items-center gap-2 rounded-[4px] border border-border-subtle bg-bg-primary/94 px-2.5 py-1.5 backdrop-blur-xs">
+                    <Image
+                      src="/gould-g-terracotta.png"
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 object-contain"
+                    />
+                    <span className="text-[11px] font-semibold tracking-wide text-ink-primary">
+                      A pot of Gould
+                    </span>
+                  </div>
+
+                  {/* Bottom Espresso Editorial Caption Card */}
+                  <div className="absolute inset-x-3 bottom-3 rounded-[6px] bg-bg-dark/94 p-3.5 text-on-dark backdrop-blur-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold tracking-wider text-gold uppercase">
+                        Signature Pour
+                      </span>
+                      <span className="text-xs font-semibold text-amber-soft tabular-nums">
+                        IDR 48K
+                      </span>
+                    </div>
+                    <p className="mt-1 font-serif text-xl font-semibold tracking-tight text-on-dark">
+                      Tiger Bomb — Citrus Cream Ristretto
+                    </p>
+                    <p className="mt-0.5 text-xs text-on-dark/80">
+                      Double ristretto layered with house-made orange cream
+                      &amp; fresh zest.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Below Frame: 1:1 Brunch Miniature + Editorial Quote */}
+                <div className="mt-3 flex items-center gap-3 rounded-[6px] border border-border-subtle bg-bg-primary p-2.5">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[4px] bg-bg-secondary">
+                    <Image
+                      src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=400&q=80"
+                      alt="The Gould Standard House Benedict on artisanal sourdough"
+                      fill
+                      sizes="64px"
+                      className="warm-photo object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="truncate font-serif text-base font-semibold text-ink-primary">
+                        The Gould Standard
+                      </p>
+                      <span className="shrink-0 text-xs font-semibold text-terracotta tabular-nums">
+                        IDR 85K
+                      </span>
+                    </div>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-ink-secondary">
+                      Poached eggs, artisanal sourdough &amp; warm hollandaise —
+                      served all day.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Quick Info Strip (Bottom of Hero): Live Status & Hours for Both Branches at a Glance */}
+        <div className="mt-10 rounded-[8px] border border-border-subtle bg-bg-card">
+          <div className="grid divide-y divide-border-subtle md:grid-cols-3 md:divide-x md:divide-y-0">
+            {(["setiabudi", "benhil"] as BranchId[]).map((id) => {
+              const branch = BRANCHES[id];
+              const isSelected = activeBranch === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onSelectBranch(id)}
+                  className={`flex cursor-pointer items-start justify-between gap-3 p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-terracotta sm:p-5 ${
+                    isSelected ? "bg-bg-secondary/70" : "hover:bg-bg-primary/60"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-[2px] bg-terracotta" />
+                      <span className="text-[11px] font-semibold tracking-wider text-burgundy uppercase">
+                        {id === "setiabudi"
+                          ? "Setiabudi Flagship"
+                          : "Bendungan Hilir"}
+                      </span>
+                    </div>
+                    <p className="mt-1 font-serif text-lg font-semibold text-ink-primary">
+                      {branch.building}
+                    </p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-ink-secondary tabular-nums">
+                      <Clock className="h-3.5 w-3.5 shrink-0 text-terracotta" />
+                      <span>{branch.hoursShort}</span>
+                    </p>
+                  </div>
+
+                  <span
+                    className={`shrink-0 rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold ${
+                      isSelected
+                        ? "border-terracotta bg-terracotta text-on-dark"
+                        : "border-border-subtle bg-bg-card text-ink-secondary"
+                    }`}
+                  >
+                    {isSelected ? "Active" : "Select"}
+                  </span>
+                </button>
+              );
+            })}
+
+            {/* Trust & Location Summary Cell */}
+            <div className="flex flex-col justify-center p-4 sm:p-5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-burgundy">
+                <Star className="h-3.5 w-3.5 fill-terracotta text-terracotta" />
+                <span className="tabular-nums">
+                  4.6 Rating on Google Maps • IDR 45K–250K
                 </span>
               </div>
-
-              {/* Main Editorial Headline */}
-              <h1 className="mt-5 font-serif text-4xl font-medium leading-[1.12] tracking-tight text-[#231F1E] sm:text-5xl lg:text-[3.55rem]">
-                Melbourne Coffee Culture, Served Warm in Jakarta.
-              </h1>
-
-              {/* Thin Coral Flamingo Editorial Rule */}
-              <div
-                aria-hidden="true"
-                className="mt-5 h-[2px] w-16 rounded-full bg-[#E87B87]"
-              />
-
-              {/* Subheadline */}
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#5A4E46] sm:text-lg">
-                From iconic citrus-infused Tiger Bombs to sunlit all-day
-                brunch—crafted for slow mornings, focused WFC sessions, and good
-                company across Setiabudi &amp; Benhil.
+              <p className="mt-1 font-serif text-lg font-semibold text-ink-primary">
+                Two Sunlit Jakarta Spaces
               </p>
-
-              {/* Dual Hero CTAs */}
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href="#menu"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#231F1E] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] shadow-xs transition-all duration-200 hover:bg-[#38312E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231F1E]"
-                >
-                  Explore Interactive Menu
-                </a>
-                <a
-                  href="#reserve"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#E87B87]/80 bg-[#FAF7F2] px-6 py-3.5 text-sm font-semibold text-[#231F1E] transition-all duration-200 hover:border-[#E87B87] hover:bg-[#E87B87]/14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231F1E]"
-                >
-                  Reserve Table / Meeting Room
-                </a>
-              </div>
-
-              {/* Multi-Branch Quick Switcher Card */}
-              <div className="mt-8 rounded-2xl border border-[#C9A88A]/40 bg-[#FAF7F2] p-3.5 sm:p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#5A4E46]">
-                    Quick Branch Switcher — Choose your Gould spot:
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5B725A]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#3F533E]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#5B725A]" />
-                    Both Branches Open Today
-                  </span>
-                </div>
-
-                <div className="mt-2.5 grid grid-cols-2 gap-2">
-                  {(["setiabudi", "benhil"] as BranchId[]).map((id) => {
-                    const b = BRANCHES[id];
-                    const isSelected = activeBranch === id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => onSelectBranch(id)}
-                        className={`cursor-pointer rounded-xl border p-3 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231F1E] ${
-                          isSelected
-                            ? "border-[#5B725A] bg-[#F3EDE2] shadow-2xs"
-                            : "border-[#C9A88A]/30 bg-[#FAF7F2] hover:border-[#C9A88A]/70"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="font-serif text-sm font-semibold text-[#231F1E] sm:text-base">
-                            {b.name}
-                          </span>
-                          <span
-                            className={`h-2 w-2 shrink-0 rounded-full ${
-                              isSelected ? "bg-[#E87B87]" : "bg-[#C9A88A]/50"
-                            }`}
-                          />
-                        </div>
-                        <p className="mt-0.5 text-[11px] font-medium text-[#5A4E46] sm:text-xs">
-                          {b.hoursShort}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#C9A88A]/25 pt-2.5 text-xs text-[#5A4E46]">
-                  <span className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#5B725A]" />
-                    <span className="line-clamp-1">{selected.building} • {selected.district}</span>
-                  </span>
-                  <a
-                    href="#locations"
-                    className="font-semibold text-[#231F1E] underline decoration-[#E87B87] decoration-2 underline-offset-4 hover:text-[#E87B87]"
-                  >
-                    Full hours &amp; directions
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Sun-Drenched Editorial Visual Showcase */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
-              className="lg:col-span-5"
-            >
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                {/* Main Signature Feature Card: Tiger Bomb */}
-                <div className="group relative overflow-hidden rounded-2xl border border-[#C9A88A]/45 bg-[#FAF7F2] p-2.5 shadow-sm">
-                  <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-[#E9DFD0]">
-                    <Image
-                      src="https://images.unsplash.com/photo-1773798261911-a8c27cd9ddb4?auto=format&fit=crop&w=1000&q=80"
-                      alt="Gould signature Tiger Bomb frothy citrus-infused double ristretto over ice with fresh orange"
-                      fill
-                      priority
-                      sizes="(max-width: 768px) 92vw, 42vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#231F1E]/75 via-[#231F1E]/25 to-transparent p-4">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-[#E87B87] px-2.5 py-0.5 text-[11px] font-bold text-[#231F1E]">
-                          Iconic Signature
-                        </span>
-                        <span className="rounded-full bg-[#FAF7F2]/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#231F1E]">
-                          Rp 45.000
-                        </span>
-                      </div>
-                      <p className="mt-1.5 font-serif text-lg font-medium text-[#FAF7F2] sm:text-xl">
-                        The Tiger Bomb — Citrus Cream Ristretto
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Secondary Two-Up Editorial Strip: House Benedict & Pastries/Oak */}
-                  <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-                    <div className="group/sub relative overflow-hidden rounded-xl border border-[#C9A88A]/30">
-                      <div className="relative aspect-[4/3] w-full bg-[#E9DFD0]">
-                        <Image
-                          src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=800&q=80"
-                          alt="The Gould Standard golden House Benedict on toasted sourdough"
-                          fill
-                          sizes="(max-width: 768px) 45vw, 20vw"
-                          className="object-cover transition-transform duration-500 group-hover/sub:scale-105"
-                        />
-                      </div>
-                      <div className="bg-[#FAF7F2] px-2.5 py-2">
-                        <p className="font-serif text-xs font-semibold text-[#231F1E] sm:text-sm">
-                          House Benedict
-                        </p>
-                        <p className="text-[11px] text-[#5A4E46]">
-                          All-Day Melbourne Brunch
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="group/sub relative overflow-hidden rounded-xl border border-[#C9A88A]/30">
-                      <div className="relative aspect-[4/3] w-full bg-[#E9DFD0]">
-                        <Image
-                          src="https://images.unsplash.com/photo-1565252556328-92ee4a9a0983?auto=format&fit=crop&w=800&q=80"
-                          alt="Flaky morning pastries and specialty flat white on light oak table"
-                          fill
-                          sizes="(max-width: 768px) 45vw, 20vw"
-                          className="object-cover transition-transform duration-500 group-hover/sub:scale-105"
-                        />
-                      </div>
-                      <div className="bg-[#FAF7F2] px-2.5 py-2">
-                        <p className="font-serif text-xs font-semibold text-[#231F1E] sm:text-sm">
-                          Bakehouse &amp; Pour
-                        </p>
-                        <p className="text-[11px] text-[#5A4E46]">
-                          Sunlit Oak &amp; Greenery
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Story — Editorial Brand Strip */}
-      <section
-        id="story"
-        className="border-y border-[#C9A88A]/35 bg-[#FAF7F2] py-10 sm:py-12"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E87B87]/50 bg-[#E87B87]/12 px-3 py-1 text-xs font-semibold text-[#231F1E]">
-                <Sparkles className="h-3.5 w-3.5 text-[#E87B87]" />
-                <span>Our Story • @gould.jkt</span>
-              </div>
-              <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-[#231F1E] sm:text-3xl">
-                Inspired by Melbourne laneways, rooted in Jakarta&apos;s daily rhythm.
-              </h2>
-            </div>
-
-            <div className="lg:col-span-7">
-              <p className="text-base leading-relaxed text-[#5A4E46]">
-                Named with a wink to Australian heritage and adorned with subtle
-                coral-flamingo warmth, <strong className="font-semibold text-[#231F1E]">Gould Coffee &amp; Eatery</strong> brings
-                Melbourne&apos;s unhurried brunch craft to two distinct Jakarta
-                neighborhoods—a lush two-story courtyard sanctuary in{" "}
-                <strong className="font-semibold text-[#231F1E]">Setiabudi</strong> and an expansive,
-                laptop-ready oak dining room in{" "}
-                <strong className="font-semibold text-[#231F1E]">Bendungan Hilir</strong>.
-              </p>
-
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="flex items-center gap-2 rounded-xl border border-[#C9A88A]/30 bg-[#F3EDE2]/70 px-3 py-2.5 text-xs font-medium text-[#231F1E]">
-                  <Coffee className="h-4 w-4 shrink-0 text-[#E87B87]" />
-                  <span>Signature Espresso Bombs</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-xl border border-[#C9A88A]/30 bg-[#F3EDE2]/70 px-3 py-2.5 text-xs font-medium text-[#231F1E]">
-                  <Leaf className="h-4 w-4 shrink-0 text-[#5B725A]" />
-                  <span>Sunlit Botanical Spaces</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-xl border border-[#C9A88A]/30 bg-[#F3EDE2]/70 px-3 py-2.5 text-xs font-medium text-[#231F1E]">
-                  <Wifi className="h-4 w-4 shrink-0 text-[#5B725A]" />
-                  <span>WFC Outlets &amp; Fast Wi-Fi</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-xl border border-[#C9A88A]/30 bg-[#F3EDE2]/70 px-3 py-2.5 text-xs font-medium text-[#231F1E]">
-                  <Users className="h-4 w-4 shrink-0 text-[#E87B87]" />
-                  <span>8–20 Pax Meeting Room</span>
-                </div>
-              </div>
+              <a
+                href="#branches"
+                className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-terracotta underline decoration-border-strong underline-offset-4 hover:text-terracotta-hover"
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                <span>Compare Setiabudi &amp; Benhil facilities</span>
+              </a>
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

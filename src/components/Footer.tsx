@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   ExternalLink,
   MapPin,
@@ -9,7 +10,7 @@ import {
 import {
   BRANCHES,
   BranchId,
-  buildQuickBranchWhatsAppUrl,
+  buildBranchDefaultWhatsAppUrl,
 } from "@/data/gouldData";
 
 interface FooterProps {
@@ -18,64 +19,47 @@ interface FooterProps {
 
 export function Footer({ onOpenNfcDemo }: FooterProps) {
   return (
-    <footer className="border-t border-[#C9A88A]/40 bg-[#EAE1D3] pt-14 pb-28 text-[#231F1E] md:pb-14">
+    <footer className="relative overflow-hidden border-t border-burgundy bg-bg-dark pt-14 pb-28 text-on-dark md:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Table NFC Demo Callout Strip */}
-        <div className="mb-12 flex flex-col justify-between gap-4 rounded-2xl border border-[#C9A88A]/50 bg-[#FAF7F2] p-5 sm:flex-row sm:items-center sm:p-6">
-          <div className="flex items-start gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E87B87]/18 text-[#231F1E]">
-              <Smartphone className="h-5 w-5 text-[#E87B87]" />
-            </span>
-            <div>
-              <h3 className="font-serif text-lg font-medium text-[#231F1E] sm:text-xl">
-                Dined with us at Setiabudi or Benhil today?
-              </h3>
-              <p className="mt-0.5 text-sm text-[#5A4E46]">
-                Try our in-store smart table NFC flow—leave a 1-tap Google
-                review or send private notes straight to our floor manager.
-              </p>
+        {/* Top Row: Oversized Gold Lowercase 'gould' Wordmark + Official Logo + Instagram */}
+        <div className="flex flex-col justify-between gap-8 border-b border-on-dark/12 pb-10 lg:flex-row lg:items-end">
+          <div>
+            <div className="flex items-center gap-3.5">
+              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-gold/40 bg-terracotta">
+                <Image
+                  src="/gould-tile.png"
+                  alt="Gould Coffee & Eatery logo"
+                  width={48}
+                  height={48}
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+                Coffee &amp; All-Day Eatery • Jakarta
+              </span>
             </div>
+
+            <div className="gould-wordmark mt-3 text-[4.5rem] leading-[0.88] text-gold sm:text-[6.25rem]">
+              gould
+            </div>
+
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-on-dark/80">
+              Crafting Golden Moments, One Exceptional Cup of Coffee at a Time
+              — across Setiabudi and Bendungan Hilir.
+            </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenNfcDemo}
-            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#231F1E] px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#38312E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#231F1E]"
-          >
-            <Smartphone className="h-4 w-4 text-[#E87B87]" />
-            <span>Rate Your Visit (Table NFC Demo)</span>
-          </button>
-        </div>
-
-        {/* Footer Columns */}
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Brand Identity */}
-          <div className="lg:col-span-4">
-            <div className="flex items-center gap-2">
-              <span className="font-serif text-2xl font-semibold tracking-tight text-[#231F1E]">
-                GOULD
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E87B87]" />
-              <span className="text-xs font-medium text-[#5A4E46]">
-                Coffee &amp; Eatery
-              </span>
-            </div>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#5A4E46]">
-              Melbourne-inspired specialty coffee, citrus-kissed espresso bombs,
-              and sunlit all-day dining across Jakarta Selatan &amp; Jakarta
-              Pusat.
-            </p>
-
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="https://www.instagram.com/gould.jkt/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C9A88A]/60 bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-[#231F1E] transition-colors hover:border-[#E87B87]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-gold/35 bg-burgundy/60 px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:border-gold hover:bg-burgundy"
             >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
-                className="h-3.5 w-3.5 text-[#E87B87]"
+                className="h-4 w-4 text-gold"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -87,83 +71,112 @@ export function Footer({ onOpenNfcDemo }: FooterProps) {
                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
               </svg>
               <span>@gould.jkt</span>
-              <ExternalLink className="h-3 w-3 opacity-60" />
+              <ExternalLink className="h-3.5 w-3.5 text-gold/80" />
             </a>
-          </div>
 
-          {/* Two Branch Columns */}
-          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
+            <button
+              type="button"
+              onClick={onOpenNfcDemo}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[6px] bg-terracotta px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
+            >
+              <Smartphone className="h-4 w-4" />
+              <span>Guest Experience Plaque</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Middle Row: Both Branches & Quick Links */}
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-9">
             {(["setiabudi", "benhil"] as BranchId[]).map((id) => {
               const b = BRANCHES[id];
               return (
                 <div
                   key={id}
-                  className="rounded-2xl border border-[#C9A88A]/40 bg-[#FAF7F2]/70 p-5"
+                  className="rounded-[8px] border border-on-dark/12 bg-burgundy/35 p-5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <h4 className="font-serif text-lg font-medium text-[#231F1E]">
-                      {b.name}
-                    </h4>
-                    <span className="rounded-full bg-[#5B725A]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#3D503C]">
-                      {b.shortName}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#5A4E46]">
+                  <span className="text-[11px] font-semibold tracking-wider text-gold uppercase">
+                    {b.badge}
+                  </span>
+                  <h3 className="mt-1 font-serif text-xl font-semibold text-on-dark">
+                    {b.name}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-on-dark/75">
                     {b.address}
                   </p>
-                  <p className="mt-2 text-xs font-semibold text-[#231F1E]">
+                  <p className="mt-2.5 text-xs font-semibold text-amber-soft tabular-nums">
                     {b.hoursPrimary}
                   </p>
                   {b.hoursSecondary && (
-                    <p className="text-xs text-[#5A4E46]">{b.hoursSecondary}</p>
+                    <p className="text-xs text-on-dark/75 tabular-nums">
+                      {b.hoursSecondary}
+                    </p>
                   )}
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     <a
-                      href={buildQuickBranchWhatsAppUrl(id)}
+                      href={buildBranchDefaultWhatsAppUrl(id)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#231F1E] px-3 py-1.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#38312E]"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-[4px] bg-terracotta px-3 py-1.5 text-xs font-semibold text-on-dark tabular-nums transition-colors hover:bg-terracotta-hover"
                     >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#E87B87]" />
+                      <MessageCircle className="h-3.5 w-3.5" />
                       <span>{b.whatsappDisplay}</span>
                     </a>
                     <a
                       href={b.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#C9A88A]/60 bg-[#FAF7F2] px-3 py-1.5 text-xs font-semibold text-[#231F1E] hover:bg-[#F3EDE2]"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-[4px] border border-on-dark/20 px-3 py-1.5 text-xs font-semibold text-on-dark transition-colors hover:border-gold"
                     >
-                      <MapPin className="h-3.5 w-3.5 text-[#5B725A]" />
-                      <span>Maps</span>
+                      <MapPin className="h-3.5 w-3.5 text-gold" />
+                      <span>Google Maps</span>
                     </a>
                   </div>
                 </div>
               );
             })}
           </div>
+
+          {/* Navigation Column */}
+          <div className="lg:col-span-3">
+            <p className="text-[11px] font-semibold tracking-wider text-gold uppercase">
+              Directory
+            </p>
+            <ul className="mt-3 space-y-2.5 text-sm text-on-dark/85">
+              <li>
+                <a href="#menu" className="hover:text-gold">
+                  Interactive Digital Menu
+                </a>
+              </li>
+              <li>
+                <a href="#branches" className="hover:text-gold">
+                  Setiabudi &amp; Benhil Branches
+                </a>
+              </li>
+              <li>
+                <a href="#private-room" className="hover:text-gold">
+                  Private Meeting Room (8–20 Pax)
+                </a>
+              </li>
+              <li>
+                <a href="#review" className="hover:text-gold">
+                  Guest Experience &amp; Review
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom Copyright & Navigation */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#C9A88A]/40 pt-6 text-xs text-[#5A4E46] sm:flex-row">
+        {/* Bottom Hairline Bar with Subtle Eightdel Credit */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-on-dark/12 pt-6 text-xs text-on-dark/70 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Gould Coffee &amp; Eatery Jakarta.
-            Crafted for slow mornings &amp; good company.
+            © {new Date().getFullYear()} Gould Coffee &amp; Eatery Jakarta. All
+            rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-5 font-medium">
-            <a href="#story" className="hover:text-[#231F1E]">
-              Our Story
-            </a>
-            <a href="#locations" className="hover:text-[#231F1E]">
-              Locations
-            </a>
-            <a href="#menu" className="hover:text-[#231F1E]">
-              Digital Menu
-            </a>
-            <a href="#reserve" className="hover:text-[#231F1E]">
-              Book a Table
-            </a>
-          </div>
+          <p className="font-medium text-gold/90">
+            Digital Experience crafted by Eightdel
+          </p>
         </div>
       </div>
     </footer>

@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -19,27 +20,29 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F3EDE2",
+  themeColor: "#F6F1E9",
 };
 
 export const metadata: Metadata = {
-  title: "Gould Coffee & Eatery (@gould.jkt) — Melbourne Coffee & All-Day Brunch in Jakarta",
+  title:
+    "gould coffee & eatery (@gould.jkt) — Melbourne-Inspired Coffee & All-Day Eatery in Jakarta",
   description:
-    "Melbourne-inspired specialty coffee & sunlit all-day dining across Setiabudi and Bendungan Hilir, Jakarta. Home of the citrus-infused Tiger Bomb, House Benedict, WFC tables, and private meeting rooms.",
+    "Crafting Golden Moments, One Exceptional Cup at a Time. Specialty coffee, house-baked pastries, and comforting Melbourne brunch across Setiabudi & Bendungan Hilir, Jakarta.",
   keywords: [
     "Gould Coffee & Eatery",
     "gould.jkt",
     "Specialty Coffee Jakarta",
     "Brunch Setiabudi",
     "Cafe Bendungan Hilir",
-    "WFC Cafe Jakarta",
     "Tiger Bomb Coffee",
-    "Melbourne Brunch Jakarta",
+    "Canele Bomb",
+    "Lion Tamer Coffee",
+    "WFC Cafe Jakarta",
   ],
   openGraph: {
-    title: "Gould Coffee & Eatery — Melbourne Coffee Culture, Served Warm in Jakarta",
+    title: "gould — Crafting Golden Moments, One Exceptional Cup at a Time",
     description:
-      "Explore our interactive digital menu, switch between Setiabudi & Benhil branches, and reserve brunch tables or private meeting rooms via WhatsApp.",
+      "Explore Gould's interactive digital menu, Setiabudi & Benhil branch hours, private meeting room booking, and smart guest experience.",
     type: "website",
     locale: "en_ID",
     siteName: "Gould Coffee & Eatery",
@@ -52,8 +55,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${plusJakarta.variable}`}>
-      <body className="min-h-screen bg-[#F3EDE2] text-[#231F1E] selection:bg-[#E87B87]/25 selection:text-[#231F1E]">
+    <html lang="en" className={`${cormorant.variable} ${plusJakarta.variable}`}>
+      <body className="min-h-screen bg-bg-primary text-ink-primary selection:bg-amber-soft selection:text-ink-primary">
         {children}
       </body>
     </html>
