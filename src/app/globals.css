@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --bg-sand: #F3EDE2;
+  --surface-linen: #FAF7F2;
+  --accent-oak: #C9A88A;
+  --ink-espresso: #231F1E;
+  --ink-muted: #5A4E46;
+  --accent-flamingo: #E87B87;
+  --accent-sage: #5B725A;
+}
+
+@theme inline {
+  --color-sand: var(--bg-sand);
+  --color-linen: var(--surface-linen);
+  --color-oak: var(--accent-oak);
+  --color-espresso: var(--ink-espresso);
+  --color-muted: var(--ink-muted);
+  --color-flamingo: var(--accent-flamingo);
+  --color-sage: var(--accent-sage);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F3EDE2;
+  color: #231F1E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #F3EDE2;
+  color: #231F1E;
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Subtle tactile paper warmth without heavy gradients */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(201, 168, 138, 0.15) 0%,
+    rgba(201, 168, 138, 0.55) 50%,
+    rgba(201, 168, 138, 0.15) 100%
+  );
+}
+
+/* Hide horizontal scrollbar on mobile filter pill strips while keeping touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
