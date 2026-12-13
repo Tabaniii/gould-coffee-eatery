@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   Check,
   Clock,
@@ -13,6 +12,7 @@ import {
   BranchId,
   buildBranchDefaultWhatsAppUrl,
 } from "@/data/gouldData";
+import { SafeImage } from "@/components/SafeImage";
 
 interface BranchSelectorProps {
   activeBranch: BranchId;
@@ -26,9 +26,8 @@ export function BranchSelector({
   return (
     <section
       id="branches"
-      className="relative overflow-hidden border-b border-border-subtle bg-bg-primary py-14 sm:py-20"
+      className="relative overflow-hidden border-b border-border-subtle bg-bg-secondary/50 py-12 sm:py-16"
     >
-      {/* Subtle Cropped 'gould' Watermark Behind Branch Hub (opacity: 0.06) */}
       <div
         aria-hidden="true"
         className="gould-wordmark pointer-events-none absolute -bottom-14 -left-10 select-none text-[12rem] leading-none text-terracotta opacity-[0.05] sm:text-[18rem]"
@@ -38,23 +37,19 @@ export function BranchSelector({
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="inline-block rounded-[4px] border border-border-strong bg-bg-card px-2.5 py-1 text-[11px] font-semibold tracking-[0.11em] text-burgundy uppercase">
-            Dual-Branch Jakarta Hub • Direct Access
-          </span>
-          <h2 className="gould-heading mt-3 text-3xl text-ink-primary sm:text-4xl lg:text-[2.85rem]">
-            Two Distinct{" "}
-            <em className="font-serif font-normal italic text-terracotta">
-              Neighborhoods
+          <h2 className="gould-heading text-3xl text-ink-primary sm:text-4xl lg:text-[2.85rem]">
+            Two Jakarta{" "}
+            <em className="font-serif font-normal italic text-terracotta-ink">
+              neighborhoods
             </em>
-            , One Warm Cup
+            , one kitchen standard
           </h2>
           <p className="mt-2.5 text-base text-ink-secondary">
-            Compare Setiabudi and Bendungan Hilir side by side—each with direct
-            branch WhatsApp reservation and instant Google Maps routing.
+            Compare Setiabudi and Bendungan Hilir side by side, with direct
+            branch WhatsApp reservation and Google Maps links.
           </p>
         </div>
 
-        {/* 2-Column Side-by-Side Editorial Card Layout */}
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {(["setiabudi", "benhil"] as BranchId[]).map((id) => {
             const branch = BRANCHES[id];
@@ -63,102 +58,120 @@ export function BranchSelector({
             return (
               <article
                 key={id}
-                onClick={() => onSelectBranch(id)}
-                className={`group flex flex-col justify-between overflow-hidden rounded-[8px] border bg-bg-card transition-colors duration-200 ${
+                className={`flex flex-col justify-between overflow-hidden rounded-[8px] border bg-bg-card transition-colors duration-200 ${
                   isSelected
-                    ? "border-border-strong shadow-xs"
-                    : "border-border-subtle hover:border-border-strong"
+                    ? "border-terracotta-ink shadow-xs"
+                    : "border-border-subtle"
                 }`}
               >
                 <div>
-                  {/* Architectural Interior Image Frame */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border-subtle bg-bg-secondary">
-                    <Image
+                    <SafeImage
                       src={branch.image}
                       alt={branch.imageAlt}
+                      fallbackLabel={branch.name}
                       fill
                       sizes="(max-width: 1024px) 94vw, 46vw"
-                      className="warm-photo object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="warm-photo object-cover"
                     />
                     <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
-                      <span className="rounded-[4px] bg-bg-dark/92 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-on-dark uppercase backdrop-blur-xs">
+                      <span className="rounded-[4px] bg-bg-dark px-2.5 py-1 text-xs font-semibold text-on-dark">
                         {branch.badge}
                       </span>
                       {branch.hasMeetingRoom && (
-                        <span className="rounded-[4px] bg-terracotta px-2.5 py-1 text-[11px] font-bold tracking-wider text-on-dark uppercase">
-                          Private Room 8–20 Pax
+                        <span className="rounded-[4px] bg-terracotta-ink px-2.5 py-1 text-xs font-semibold text-on-dark">
+                          Private room 8-20 pax
                         </span>
                       )}
                     </div>
                   </div>
 
-                  {/* Editorial Card Body */}
                   <div className="p-5 sm:p-7">
-                    <h3 className="font-serif text-2xl leading-tight font-semibold text-ink-primary sm:text-[1.7rem]">
-                      {branch.fullTitle}
-                    </h3>
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <h3 className="font-serif text-2xl leading-tight font-semibold text-ink-primary sm:text-[1.7rem]">
+                        {branch.fullTitle}
+                      </h3>
+                      <button
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => onSelectBranch(id)}
+                        className={`min-h-11 shrink-0 rounded-[4px] border px-3 py-2 text-xs font-semibold transition-colors ${
+                          isSelected
+                            ? "border-bg-dark bg-bg-dark text-on-dark"
+                            : "border-border-strong bg-bg-primary text-ink-primary hover:border-terracotta-ink"
+                        }`}
+                      >
+                        {isSelected ? "Active branch" : "Set active branch"}
+                      </button>
+                    </div>
 
                     <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                       {branch.vibe}
                     </p>
 
-                    {/* Address & Hours Hairline Block */}
-                    <div className="mt-5 divide-y divide-border-subtle rounded-[6px] border border-border-subtle bg-bg-primary">
-                      <div className="flex items-start gap-3 p-3.5">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
+                    <dl className="mt-5 divide-y divide-border-subtle border-y border-border-subtle">
+                      <div className="flex items-start gap-3 py-3">
+                        <MapPin
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-terracotta-ink"
+                        />
                         <div>
-                          <p className="text-[11px] font-semibold tracking-wider text-burgundy uppercase">
+                          <dt className="text-xs font-semibold text-burgundy">
                             Address
-                          </p>
-                          <p className="mt-0.5 text-sm leading-snug text-ink-primary">
+                          </dt>
+                          <dd className="mt-0.5 text-sm leading-snug text-ink-primary">
                             {branch.address}
-                          </p>
+                          </dd>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-3 p-3.5">
-                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
+                      <div className="flex items-start gap-3 py-3">
+                        <Clock
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-terracotta-ink"
+                        />
                         <div>
-                          <p className="text-[11px] font-semibold tracking-wider text-burgundy uppercase">
-                            Opening Hours
-                          </p>
-                          <p className="mt-0.5 text-sm font-semibold text-ink-primary tabular-nums">
+                          <dt className="text-xs font-semibold text-burgundy">
+                            Opening hours
+                          </dt>
+                          <dd className="mt-0.5 text-sm font-semibold text-ink-primary tabular-nums">
                             {branch.hoursPrimary}
-                          </p>
+                          </dd>
                           {branch.hoursSecondary && (
-                            <p className="mt-0.5 text-xs font-medium text-ink-secondary tabular-nums">
+                            <dd className="mt-0.5 text-xs font-medium text-ink-secondary tabular-nums">
                               {branch.hoursSecondary}
-                            </p>
+                            </dd>
                           )}
                         </div>
                       </div>
-                    </div>
+                    </dl>
 
-                    {/* Branch Highlights */}
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <ul className="mt-4 space-y-1.5 text-xs font-medium text-ink-primary">
                       {branch.highlights.map((highlight) => (
-                        <span
+                        <li
                           key={highlight}
-                          className="inline-flex items-center gap-1.5 rounded-[4px] border border-border-subtle bg-bg-secondary/70 px-2.5 py-1 text-xs font-medium text-ink-primary"
+                          className="flex items-center gap-2"
                         >
-                          <Check className="h-3.5 w-3.5 text-terracotta" />
+                          <Check
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0 text-terracotta-ink"
+                          />
                           <span>{highlight}</span>
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
 
-                {/* Card Footer Actions */}
                 <div className="border-t border-border-subtle bg-bg-primary/50 p-5 sm:px-7">
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     <a
                       href={buildBranchDefaultWhatsAppUrl(branch.id)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[6px] bg-terracotta px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:bg-terracotta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:text-sm"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[6px] bg-terracotta-ink px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:bg-terracotta-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-ink sm:text-sm"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <MessageCircle aria-hidden="true" className="h-4 w-4" />
                       <span>Reserve via WhatsApp</span>
                     </a>
 
@@ -166,11 +179,17 @@ export function BranchSelector({
                       href={branch.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[6px] border border-border-strong bg-bg-card px-4 py-2.5 text-xs font-semibold text-ink-primary transition-colors hover:border-terracotta hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:text-sm"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[6px] border border-border-strong bg-bg-card px-4 py-2.5 text-xs font-semibold text-ink-primary transition-colors hover:border-terracotta-ink hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-ink sm:text-sm"
                     >
-                      <MapPin className="h-4 w-4 text-terracotta" />
+                      <MapPin
+                        aria-hidden="true"
+                        className="h-4 w-4 text-terracotta-ink"
+                      />
                       <span>Open Google Maps</span>
-                      <ExternalLink className="h-3.5 w-3.5 opacity-65" />
+                      <ExternalLink
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 opacity-75"
+                      />
                     </a>
                   </div>
                 </div>
@@ -178,6 +197,10 @@ export function BranchSelector({
             );
           })}
         </div>
+
+        <p className="mt-4 text-xs text-ink-secondary">
+          Illustrative sample interior photography.
+        </p>
       </div>
     </section>
   );

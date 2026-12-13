@@ -5,7 +5,7 @@ import {
   ExternalLink,
   MapPin,
   MessageCircle,
-  Smartphone,
+  Star,
 } from "lucide-react";
 import {
   BRANCHES,
@@ -13,16 +13,11 @@ import {
   buildBranchDefaultWhatsAppUrl,
 } from "@/data/gouldData";
 
-interface FooterProps {
-  onOpenNfcDemo: () => void;
-}
-
-export function Footer({ onOpenNfcDemo }: FooterProps) {
+export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-burgundy bg-bg-dark pt-14 pb-28 text-on-dark md:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Oversized Gold Lowercase 'gould' Wordmark + Official Logo + Instagram */}
-        <div className="flex flex-col justify-between gap-8 border-b border-on-dark/12 pb-10 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-on-dark/15 pb-10 lg:flex-row lg:items-end">
           <div>
             <div className="flex items-center gap-3.5">
               <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-gold/40 bg-terracotta">
@@ -34,8 +29,8 @@ export function Footer({ onOpenNfcDemo }: FooterProps) {
                   className="h-full w-full object-cover"
                 />
               </span>
-              <span className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">
-                Coffee &amp; All-Day Eatery • Jakarta
+              <span className="text-xs font-semibold text-gold">
+                Coffee &amp; all-day eatery in Jakarta
               </span>
             </div>
 
@@ -43,9 +38,9 @@ export function Footer({ onOpenNfcDemo }: FooterProps) {
               gould
             </div>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-on-dark/80">
-              Crafting Golden Moments, One Exceptional Cup of Coffee at a Time
-              — across Setiabudi and Bendungan Hilir.
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-on-dark/90">
+              Specialty coffee, house-baked pastries, and all-day Melbourne
+              brunch across Setiabudi and Bendungan Hilir.
             </p>
           </div>
 
@@ -54,7 +49,7 @@ export function Footer({ onOpenNfcDemo }: FooterProps) {
               href="https://www.instagram.com/gould.jkt/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-gold/35 bg-burgundy/60 px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:border-gold hover:bg-burgundy"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-gold/40 bg-burgundy/60 px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:border-gold hover:bg-burgundy"
             >
               <svg
                 aria-hidden="true"
@@ -71,21 +66,19 @@ export function Footer({ onOpenNfcDemo }: FooterProps) {
                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
               </svg>
               <span>@gould.jkt</span>
-              <ExternalLink className="h-3.5 w-3.5 text-gold/80" />
+              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 text-gold" />
             </a>
 
-            <button
-              type="button"
-              onClick={onOpenNfcDemo}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[6px] bg-terracotta px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:bg-terracotta-hover"
+            <a
+              href="#review"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-terracotta-ink px-4 py-2.5 text-xs font-semibold text-on-dark transition-colors hover:bg-terracotta-ink-hover"
             >
-              <Smartphone className="h-4 w-4" />
-              <span>Guest Experience Plaque</span>
-            </button>
+              <Star aria-hidden="true" className="h-4 w-4" />
+              <span>Share visit feedback</span>
+            </a>
           </div>
         </div>
 
-        {/* Middle Row: Both Branches & Quick Links */}
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-9">
             {(["setiabudi", "benhil"] as BranchId[]).map((id) => {
@@ -93,22 +86,22 @@ export function Footer({ onOpenNfcDemo }: FooterProps) {
               return (
                 <div
                   key={id}
-                  className="rounded-[8px] border border-on-dark/12 bg-burgundy/35 p-5"
+                  className="rounded-[8px] border border-on-dark/15 bg-burgundy/35 p-5"
                 >
-                  <span className="text-[11px] font-semibold tracking-wider text-gold uppercase">
+                  <span className="text-xs font-semibold text-gold">
                     {b.badge}
                   </span>
                   <h3 className="mt-1 font-serif text-xl font-semibold text-on-dark">
                     {b.name}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-on-dark/75">
+                  <p className="mt-2 text-xs leading-relaxed text-on-dark/90">
                     {b.address}
                   </p>
                   <p className="mt-2.5 text-xs font-semibold text-amber-soft tabular-nums">
                     {b.hoursPrimary}
                   </p>
                   {b.hoursSecondary && (
-                    <p className="text-xs text-on-dark/75 tabular-nums">
+                    <p className="text-xs text-on-dark/90 tabular-nums">
                       {b.hoursSecondary}
                     </p>
                   )}
@@ -118,18 +111,18 @@ export function Footer({ onOpenNfcDemo }: FooterProps) {
                       href={buildBranchDefaultWhatsAppUrl(id)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-[4px] bg-terracotta px-3 py-1.5 text-xs font-semibold text-on-dark tabular-nums transition-colors hover:bg-terracotta-hover"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-terracotta-ink px-3.5 py-2 text-xs font-semibold text-on-dark tabular-nums transition-colors hover:bg-terracotta-ink-hover"
                     >
-                      <MessageCircle className="h-3.5 w-3.5" />
+                      <MessageCircle aria-hidden="true" className="h-3.5 w-3.5" />
                       <span>{b.whatsappDisplay}</span>
                     </a>
                     <a
                       href={b.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-[4px] border border-on-dark/20 px-3 py-1.5 text-xs font-semibold text-on-dark transition-colors hover:border-gold"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-on-dark/25 px-3.5 py-2 text-xs font-semibold text-on-dark transition-colors hover:border-gold"
                     >
-                      <MapPin className="h-3.5 w-3.5 text-gold" />
+                      <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-gold" />
                       <span>Google Maps</span>
                     </a>
                   </div>
@@ -138,44 +131,49 @@ export function Footer({ onOpenNfcDemo }: FooterProps) {
             })}
           </div>
 
-          {/* Navigation Column */}
           <div className="lg:col-span-3">
-            <p className="text-[11px] font-semibold tracking-wider text-gold uppercase">
-              Directory
-            </p>
-            <ul className="mt-3 space-y-2.5 text-sm text-on-dark/85">
+            <p className="text-xs font-semibold text-gold">Directory</p>
+            <ul className="mt-2 space-y-1 text-sm text-on-dark/90">
               <li>
-                <a href="#menu" className="hover:text-gold">
-                  Interactive Digital Menu
+                <a
+                  href="#menu"
+                  className="inline-flex min-h-11 items-center hover:text-gold"
+                >
+                  Digital menu
                 </a>
               </li>
               <li>
-                <a href="#branches" className="hover:text-gold">
-                  Setiabudi &amp; Benhil Branches
+                <a
+                  href="#branches"
+                  className="inline-flex min-h-11 items-center hover:text-gold"
+                >
+                  Setiabudi and Benhil branches
                 </a>
               </li>
               <li>
-                <a href="#private-room" className="hover:text-gold">
-                  Private Meeting Room (8–20 Pax)
+                <a
+                  href="#private-room"
+                  className="inline-flex min-h-11 items-center hover:text-gold"
+                >
+                  Private meeting room (8-20 pax)
                 </a>
               </li>
               <li>
-                <a href="#review" className="hover:text-gold">
-                  Guest Experience &amp; Review
+                <a
+                  href="#review"
+                  className="inline-flex min-h-11 items-center hover:text-gold"
+                >
+                  Guest feedback
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Hairline Bar with Subtle Eightdel Credit */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-on-dark/12 pt-6 text-xs text-on-dark/70 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} Gould Coffee &amp; Eatery Jakarta. All
-            rights reserved.
-          </p>
-          <p className="font-medium text-gold/90">
-            Digital Experience crafted by Eightdel
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-on-dark/15 pt-6 text-xs text-on-dark/85 sm:flex-row">
+          <p>2026 Gould Coffee &amp; Eatery Jakarta. All rights reserved.</p>
+          <p className="font-medium text-gold">
+            Digital experience crafted by Eightdel
           </p>
         </div>
       </div>

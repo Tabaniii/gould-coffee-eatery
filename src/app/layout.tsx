@@ -25,9 +25,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title:
-    "gould coffee & eatery (@gould.jkt) — Melbourne-Inspired Coffee & All-Day Eatery in Jakarta",
+    "gould coffee & eatery (@gould.jkt): Melbourne-Inspired Coffee & All-Day Eatery in Jakarta",
   description:
-    "Crafting Golden Moments, One Exceptional Cup at a Time. Specialty coffee, house-baked pastries, and comforting Melbourne brunch across Setiabudi & Bendungan Hilir, Jakarta.",
+    "Specialty coffee, house-baked pastries, and all-day Melbourne brunch across Setiabudi and Bendungan Hilir, Jakarta.",
   keywords: [
     "Gould Coffee & Eatery",
     "gould.jkt",
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
     "Brunch Setiabudi",
     "Cafe Bendungan Hilir",
     "Tiger Bomb Coffee",
-    "Canele Bomb",
+    "Canelé Bomb",
     "Lion Tamer Coffee",
     "WFC Cafe Jakarta",
   ],
   openGraph: {
-    title: "gould — Crafting Golden Moments, One Exceptional Cup at a Time",
+    title: "gould: Specialty Coffee & All-Day Eatery in Jakarta",
     description:
-      "Explore Gould's interactive digital menu, Setiabudi & Benhil branch hours, private meeting room booking, and smart guest experience.",
+      "Browse Gould's digital menu, Setiabudi and Benhil branch hours, private meeting room booking, and guest feedback.",
     type: "website",
     locale: "en_ID",
     siteName: "Gould Coffee & Eatery",

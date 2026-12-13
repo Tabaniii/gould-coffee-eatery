@@ -8,8 +8,10 @@
   --bg-dark-editorial: #3D1E16; /* Deep Roasted Espresso / Burgundy Ceramic */
 
   /* Brand Signature Colors (Extracted from Bar Tiles & Cup Typography) */
-  --brand-terracotta: #B5542B;  /* Signature Terracotta Rust (Primary Accent / CTA) */
+  --brand-terracotta: #B5542B;  /* Signature Terracotta Rust (Wordmark / Motif) */
   --brand-terracotta-hover: #96411E;
+  --brand-terracotta-ink: #9F4520;       /* WCAG AA >= 5.1:1 accessible CTA & ink */
+  --brand-terracotta-ink-hover: #833717; /* WCAG AA >= 7.0:1 hover state */
   --brand-burgundy: #5A261E;    /* Ceramic Cup Maroon-Brown */
   --brand-gold: #C69C6D;        /* Foil Stamping / Golden Hour Highlight */
   --brand-amber-soft: #E5C8A8;  /* Warm Latte Foam Tint */
@@ -17,7 +19,8 @@
   /* Typography Colors */
   --text-primary: #241914;      /* Dark Roast Espresso Ink */
   --text-secondary: #5E4B41;    /* Warm Muted Umber */
-  --text-muted: #8C786C;        /* Subtle Stone Grey-Brown */
+  --text-muted: #8C786C;        /* Subtle Stone Grey-Brown (decorative/large) */
+  --text-placeholder: #6B584E;  /* WCAG AA >= 5.4:1 accessible muted/placeholder ink */
   --text-on-dark: #F6F1E9;      /* Cream Text on Terracotta/Espresso Surfaces */
 
   /* Borders & Dividers */
@@ -33,6 +36,8 @@
 
   --color-terracotta: var(--brand-terracotta);
   --color-terracotta-hover: var(--brand-terracotta-hover);
+  --color-terracotta-ink: var(--brand-terracotta-ink);
+  --color-terracotta-ink-hover: var(--brand-terracotta-ink-hover);
   --color-burgundy: var(--brand-burgundy);
   --color-gold: var(--brand-gold);
   --color-amber-soft: var(--brand-amber-soft);
@@ -40,6 +45,7 @@
   --color-ink-primary: var(--text-primary);
   --color-ink-secondary: var(--text-secondary);
   --color-ink-muted: var(--text-muted);
+  --color-ink-placeholder: var(--text-placeholder);
   --color-on-dark: var(--text-on-dark);
 
   --color-border-subtle: var(--border-subtle);
@@ -47,6 +53,33 @@
 
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-terracotta-ink);
+    outline-offset: 2px;
+  }
 }
 
 html {
@@ -58,6 +91,14 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -90,15 +131,4 @@ body {
 /* Warm golden-hour tone alignment on editorial photography */
 .warm-photo {
   filter: sepia(0.06) saturate(1.05) contrast(1.02);
-}
-
-/* Subtle architectural terracotta vertical tile texture accent */
-.terracotta-fluting {
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(181, 84, 43, 0.05) 0px,
-    rgba(181, 84, 43, 0.05) 1px,
-    transparent 1px,
-    transparent 18px
-  );
 }
