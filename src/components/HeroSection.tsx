@@ -75,9 +75,9 @@ export function HeroSection({
             <figure className="mx-auto max-w-md overflow-hidden rounded-[8px] border border-border-subtle bg-bg-card lg:max-w-none">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-bg-secondary">
                 <SafeImage
-                  src="https://images.unsplash.com/photo-1773798261911-a8c27cd9ddb4?auto=format&fit=crop&w=1000&q=80"
-                  alt="Sample iced espresso with orange cream representing Gould's Tiger Bomb"
-                  fallbackLabel="Tiger Bomb sample photo"
+                  src="/ig/tiger-bomb.jpg"
+                  alt="Gould signature Tiger Bomb double ristretto with house-made orange cream"
+                  fallbackLabel="Tiger Bomb photo"
                   fill
                   priority
                   fetchPriority="high"
@@ -113,7 +113,7 @@ export function HeroSection({
                 </p>
                 <p className="mt-0.5 text-xs text-on-dark/85">
                   Double ristretto layered with house-made orange cream and
-                  fresh zest. Illustrative sample photography.
+                  fresh zest. Photo by @gould.jkt.
                 </p>
               </figcaption>
             </figure>

@@ -86,10 +86,9 @@ export const BRANCHES: Record<BranchId, BranchInfo> = {
       "https://gofood.co.id/en/search?q=Gould%20Coffee%20Setiabudi",
     grabfoodUrl:
       "https://food.grab.com/id/en/restaurants?search=Gould%20Coffee%20Setiabudi",
-    image:
-      "https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=1200&q=80",
+    image: "/ig/branch-setiabudi.jpg",
     imageAlt:
-      "Sample cafe interior with wood tables and warm lighting representing Gould Setiabudi",
+      "Gould Setiabudi dining room with warm wood seating, greenery, and sunlit glass windows",
     hasMeetingRoom: true,
   },
   benhil: {
@@ -123,10 +122,9 @@ export const BRANCHES: Record<BranchId, BranchInfo> = {
       "https://gofood.co.id/en/search?q=Gould%20Coffee%20Benhil",
     grabfoodUrl:
       "https://food.grab.com/id/en/restaurants?search=Gould%20Coffee%20Bendungan%20Hilir",
-    image:
-      "https://images.unsplash.com/photo-1553487164-47dd19cf0a72?auto=format&fit=crop&w=1200&q=80",
+    image: "/ig/branch-benhil.jpg",
     imageAlt:
-      "Sample spacious walnut dining room representing Gould Bendungan Hilir",
+      "Gould Bendungan Hilir indoor dining room with walnut tables, terrazzo surfaces, and natural daylight",
     hasMeetingRoom: false,
   },
 };
@@ -145,10 +143,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["Double ristretto", "Orange cream"],
     description:
       "Double ristretto layered with house-made orange cream and fresh orange zest.",
-    image:
-      "https://images.unsplash.com/photo-1773798261911-a8c27cd9ddb4?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/tiger-bomb.jpg",
     imageAlt:
-      "Sample iced espresso drink with orange cream representing Tiger Bomb",
+      "Gould signature Tiger Bomb double ristretto layered with house-made orange cream",
   },
   {
     id: "canele-bomb",
@@ -163,10 +160,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["Chilled cream", "Caramelized canelé"],
     description:
       "Espresso poured over chilled cream and topped with a caramelized French canelé.",
-    image:
-      "https://images.unsplash.com/photo-1795516806316-ee25f42217bb?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/canele-bomb.jpg",
     imageAlt:
-      "Sample caramelized French canele pastry representing Canelé Bomb",
+      "Gould Canelé Bomb served with espresso poured over chilled cream and caramelized canelé",
   },
   {
     id: "the-gould-standard",
@@ -181,10 +177,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["Poached eggs", "Artisanal sourdough"],
     description:
       "Poached eggs, artisanal sourdough, hollandaise, and savory house toppings.",
-    image:
-      "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/gould-standard.jpg",
     imageAlt:
-      "Sample poached eggs benedict on sourdough representing The Gould Standard",
+      "The Gould Standard Benny with poached eggs, hollandaise, house-cured salmon, potato hash, and greens",
   },
   {
     id: "lion-tamer",
@@ -194,10 +189,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["Cinnamon orange", "Double ristretto"],
     description:
       "Double ristretto, cinnamon orange cream, and grated orange zest.",
-    image:
-      "https://images.unsplash.com/photo-1773798795857-15c230fd2e43?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/lion-tamer.jpg",
     imageAlt:
-      "Sample spiced citrus iced espresso representing Lion Tamer",
+      "Gould Lion Tamer double ristretto with cinnamon orange cream and grated orange zest",
   },
   {
     id: "mont-blanc",
@@ -207,10 +201,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["Filtered coffee", "Vanilla-citrus cream"],
     description:
       "Aromatic filtered coffee crowned with vanilla-citrus cream and cinnamon dust.",
-    image:
-      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/mont-blanc.jpg",
     imageAlt:
-      "Sample chilled coffee with cream topping representing Mont Blanc",
+      "Gould Mont Blanc cold brew topped with silky vanilla-citrus cream, lemon zest, and cinnamon",
   },
   {
     id: "butchers-steak-sandwich",
@@ -220,10 +213,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["Seared steak", "Caramelized onions"],
     description:
       "Seared steak, caramelized onions, melted cheese, and herb dressing on toasted bread.",
-    image:
-      "https://images.unsplash.com/photo-1559054663-e8d23213f55c?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/steak-sandwich.jpg",
     imageAlt:
-      "Sample toasted steak sandwich representing The Butcher's Steak Sandwich",
+      "Toasted Gould sandwich served with crisp potato chips over garden greenery",
   },
   {
     id: "peri-peri-chicken",
@@ -233,10 +225,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["Flame-grilled", "Half chicken"],
     description:
       "Flame-grilled marinated half chicken served with seasoned sides and house sauce.",
-    image:
-      "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/peri-peri-chicken.jpg",
     imageAlt:
-      "Sample grilled half chicken plate representing Peri-Peri Chicken",
+      "Gould flame-grilled marinated half chicken served on a black ceramic plate",
   },
   {
     id: "ny-strip-steak-frites",
@@ -246,10 +237,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["NY strip", "Compound butter"],
     description:
       "Grilled New York strip steak paired with crispy shoestring fries and compound butter.",
-    image:
-      "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/steak-frites.jpg",
     imageAlt:
-      "Sample grilled strip steak with fries representing NY Strip Steak Frites",
+      "Gould NY Strip Steak Frites sliced and plated with crispy shoestring fries",
   },
   {
     id: "gould-jam-doughnuts",
@@ -259,10 +249,9 @@ export const MENU_ITEMS: MenuItem[] = [
     notes: ["Warm brioche", "Berry jam"],
     description:
       "Warm sugar-dusted brioche doughnuts filled with house raspberry-strawberry jam.",
-    image:
-      "https://images.unsplash.com/photo-1543876604-b8ac0e7ded00?auto=format&fit=crop&w=1000&q=80",
+    image: "/ig/jam-doughnuts.jpg",
     imageAlt:
-      "Sample sugar-dusted jam doughnuts representing Gould Jam Doughnuts",
+      "Gould Jam Doughnuts dusted with sugar and filled with homemade raspberry jam",
   },
 ];
 

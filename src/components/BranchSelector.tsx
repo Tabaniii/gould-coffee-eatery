@@ -199,7 +199,7 @@ export function BranchSelector({
         </div>
 
         <p className="mt-4 text-xs text-ink-secondary">
-          Illustrative sample interior photography.
+          Official branch photography from @gould.jkt.
         </p>
       </div>
     </section>

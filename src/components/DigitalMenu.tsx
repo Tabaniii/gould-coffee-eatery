@@ -432,7 +432,7 @@ export function DigitalMenu({
         </div>
 
         <p className="mt-4 text-xs text-ink-secondary tabular-nums">
-          Illustrative sample photography. All prices are in thousands of
+          Official dish photography from @gould.jkt. All prices are in thousands of
           Indonesian Rupiah (IDR) before applicable tax and service. Oat milk
           and extra espresso shots are available at the bar.
         </p>

@@ -94,20 +94,20 @@ for (const item of requiredMenuItems) {
   assert.ok(dataFile.includes(item), `Missing required menu item: ${item}`);
 }
 
-// 6. Verify all Unsplash URLs return HTTP 200
-const urls = [
-  ...dataFile.matchAll(/https:\/\/images\.unsplash\.com\/[^\s"']+/g),
-].map((m) => m[0]);
-const checks = await Promise.all(
-  [...new Set(urls)].map(async (url) => {
-    const res = await fetch(url, { method: "HEAD" });
-    return { url, status: res.status };
-  })
-);
-for (const check of checks) {
-  assert.equal(check.status, 200, `Expected HTTP 200 for ${check.url}`);
+// 6. Verify all 11 local @gould.jkt IG photo assets exist in public/ig/
+const igPaths = [
+  ...new Set([...dataFile.matchAll(/\/ig\/[^\s"']+/g)].map((m) => m[0])),
+];
+assert.equal(igPaths.length, 11, `Expected 11 unique /ig/ photos, found ${igPaths.length}`);
+for (const igPath of igPaths) {
+  const fullPath = path.join(rootDir, "public", igPath);
+  assert.ok(fs.existsSync(fullPath), `Missing IG photo asset: ${igPath}`);
+  assert.ok(
+    fs.statSync(fullPath).size > 20_000,
+    `IG photo asset looks too small/corrupt: ${igPath}`
+  );
 }
 
 console.log(
-  `✓ Verified all ${requiredTokens.length} Warm Terracotta tokens, architectural radius rules, Gould 'g' logo assets, ${requiredMenuItems.length} menu items, and ${checks.length} live HTTP-200 photos.`
+  `✓ Verified all ${requiredTokens.length} Warm Terracotta tokens, architectural radius rules, Gould 'g' logo assets, ${requiredMenuItems.length} menu items, and ${igPaths.length} local @gould.jkt photos.`
 );
